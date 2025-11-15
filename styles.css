@@ -1,0 +1,351 @@
+:root {
+  /* Bulb colors */
+  --bulb-on-color: #fdedc6;
+  --bulb-on-color-shadow: #e7e0d0;
+  --bulb-off-color: #44444e;
+
+  /* Wire colors */
+  --wire-container-color: #2a2a2b;
+  --wire-color: #37353e;
+  --wire-positive-color: #dc0e0e;
+  --wire-negative-color: #0046ff;
+
+  /* Primary and secondary colors */
+  --primary-color: #64605a;
+  --secondary-color: #121212;
+
+  /* Text colors */
+  --text-color: #fafafa;
+  --text-color-secondary: #393e46;
+
+  /* Screw colors */
+  --screw-color: #424242;
+
+  /* Switch colors */
+  --switch-color: #4d4d4d;
+  --switch-lighter-color: linear-gradient(
+    #2a2a2b 20%,
+    var(--switch-color) 80%,
+    #2a2a2b
+  );
+
+  /* HTML CSS JS Hover Colors */
+  --html-hover: #f06529;
+  --css-hover: #2965f1;
+  --js-hover: #ffe564;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.main-container .bulb-container .bulb .on {
+  background-color: var(--bulb-on-color) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.main-container .bulb-container .wire-container .wire-negative.on {
+  background-color: var(--wire-negative-color) !important;
+  transition: bottom 0.2s ease-in-out !important;
+}
+
+.main-container .bulb-container .wire-container .wire-positive.on {
+  background-color: var(--wire-positive-color) !important;
+  transition: bottom 0.2s ease-in-out !important;
+}
+
+body {
+  font-family: serif;
+  background: var(--secondary-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+}
+
+body.on {
+  background: radial-gradient(
+    circle at 25% 55%,
+    var(--bulb-on-color-shadow) 0%,
+    var(--secondary-color) 45%
+  );
+}
+
+.header-container {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.header-container .fa-brands {
+  font-size: 1.5rem;
+  margin: 0 5px;
+}
+
+.header-container .fa-html5 {
+  color: var(--html-hover);
+}
+
+.header-container .fa-css3-alt {
+  color: var(--css-hover);
+}
+
+.header-container .fa-js-square {
+  color: var(--js-hover);
+}
+
+.header-container #main-title {
+  font-size: 2rem;
+}
+
+.header-container #sub-title {
+  font-size: 1rem;
+  margin: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.main-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.main-container .bulb-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-container .wire-container {
+  width: 25px;
+  height: 290px;
+  margin-top: -200px;
+  background: var(--wire-container-color);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  z-index: 999;
+}
+
+.main-container .wire-container .wire-positive,
+.main-container .wire-container .wire-negative {
+  width: 2px;
+  height: 100%;
+  background: var(--wire-color);
+}
+
+.main-container .contact-wire {
+  width: 35px;
+  height: 20px;
+  background: var(--wire-color);
+  border-radius: 5px 5px 0 0;
+  z-index: 999;
+}
+
+.main-container .contact-bulb {
+  width: 60px;
+  height: 30px;
+  background: var(--wire-color);
+  border-radius: 5px 5px 0 0;
+  z-index: 9999;
+}
+
+.main-container .bulb-container .bulb {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-container .bulb-container .bulb .bulb-lighter {
+  position: absolute;
+  width: 35px;
+  height: 15px;
+  background: var(--bulb-on-color);
+  border-radius: 50%;
+  margin-left: calc((50px - 35px) / 2);
+  margin-top: -8px;
+  opacity: 0.2;
+  z-index: 999;
+}
+
+.main-container .bulb-container .bulb .bulb-top {
+  width: 50px;
+  height: 25px;
+  background: var(--bulb-off-color);
+}
+
+.main-container .bulb-container .bulb .bulb-bottom {
+  width: 90px;
+  height: 90px;
+  background: var(--bulb-off-color);
+  border-radius: 50%;
+  margin-top: -12px;
+}
+
+.main-container .switch-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-container .switch-container .switch-holder {
+  display: flex;
+  width: 60px;
+  height: 100px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25px;
+}
+
+.switch-container .switch-holder .switch {
+  width: 70%;
+  height: 80%;
+  background: linear-gradient(var(--switch-color) 40%, #2a2a2b);
+  border-left: 3px solid #2a2a2b;
+  border-right: 3px solid #2a2a2b;
+  border-bottom: 8px solid #6a6a6c;
+  border-top: 2px solid #6a6a6c;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 5px;
+}
+
+.switch-container .switch-holder .switch button {
+  border: none;
+  padding: 5px;
+  background: #d6d6d831;
+  border: 0.7px solid #e4e4e430;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.footer-container {
+  width: 100%;
+  height: 15%;
+  background: var(--bulb-off-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-container .footer-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.footer-container .footer-content p {
+  font-size: 1rem;
+}
+
+.footer-container .footer-content small {
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+@media screen and (max-width: 700px) {
+  .header-container #main-title {
+    font-size: 1.4rem;
+    margin: 10px 0;
+  }
+
+  .header-container .fa-brands {
+    font-size: 1rem;
+  }
+
+  .header-container #sub-title {
+    font-size: 0.8rem;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .header-container #main-title {
+    font-size: 1rem;
+    margin: 10px 0;
+  }
+
+  .header-container .fa-brands {
+    font-size: 0.7rem;
+  }
+
+  .header-container #sub-title {
+    font-size: 0.6rem;
+  }
+
+  .main-container .wire-container {
+    width: 15px;
+  }
+
+  .main-container .contact-wire {
+    width: 25px;
+  }
+
+  .main-container .contact-bulb {
+    width: 50px;
+  }
+
+  .main-container .bulb-container .bulb .bulb-lighter {
+    width: 25px;
+    height: 10px;
+    margin-left: calc((42px - 25px) / 2);
+    margin-top: -5px;
+  }
+  .main-container .bulb-container .bulb .bulb-top {
+    width: 42px;
+  }
+
+  .main-container .bulb-container .bulb .bulb-bottom {
+    width: 70px;
+    height: 70px;
+  }
+
+  .main-container .switch-container .switch-holder {
+    width: 60px;
+    height: 120px;
+  }
+
+  .main-container .switch-container .switch-holder .screws .two_screws .screw {
+    width: 4px;
+    height: 4px;
+  }
+
+  .switch-container .switch-holder .switch {
+    width: 60%;
+    height: 65%;
+    padding: 3px;
+  }
+
+  .switch-container .switch-holder .switch p {
+    font-size: 0.4rem;
+  }
+
+  footer p {
+    font-size: 0.7rem;
+  }
+}
